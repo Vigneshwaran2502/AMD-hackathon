@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "User": {
+      "type": "object",
+      "title": "User",
+      "description": "A user of the platform, either vendor or supplier.",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["vendor", "supplier", "admin"] },
+        "location": { "type": "string" }
+      },
+      "required": ["uid", "name", "role"]
+    },
+    "Product": {
+      "type": "object",
+      "title": "Product",
+      "description": "Available products.",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["name", "category"]
+    },
+    "Order": {
+      "type": "object",
+      "title": "Order",
+      "description": "A vendor's order.",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "items": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vendorId", "supplierId", "totalAmount"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Products"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Placed orders"
+    }
+  }
+}
